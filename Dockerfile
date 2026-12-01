@@ -1,6 +1,6 @@
 # uv ships as a static binary; copying it from its own image keeps the version
 # pinned and skips a pip install on every build.
-FROM ghcr.io/astral-sh/uv:0.13.6 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 # Keep the Python minor version equal to .python-version. Before you change it,
 # make sure that each compiled dependency has musl wheels for the new version.

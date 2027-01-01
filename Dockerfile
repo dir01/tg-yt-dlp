@@ -1,11 +1,11 @@
 # uv ships as a static binary; copying it from its own image keeps the version
 # pinned and skips a pip install on every build.
-FROM ghcr.io/astral-sh/uv:0.13.6 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
 # Keep the Python minor version equal to .python-version. Before you change it,
 # make sure that each compiled dependency has musl wheels for the new version.
 # Without wheels, the package compiles from source, and the build is much slower.
-FROM python:3.15.2-alpine3.24 AS builder
+FROM python:3.15.3-alpine3.24 AS builder
 
 # The toolchain is only needed to build wheels that have no musl release. It
 # stays in this stage and never reaches the image that ships.
@@ -24,7 +24,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 
-FROM python:3.15.2-alpine3.24
+FROM python:3.15.3-alpine3.24
 
 # yt-dlp needs a JavaScript runtime for YouTube. Without it, YouTube gives
 # almost no formats ("Requested format is not available"). deno is the
